@@ -1,8 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
-const passport = require('passport');
-const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const path = require('path');
 
 // ইন-মেমোরি ফাঁকা ডাটাবেজ (শুরুতে সম্পূর্ণ ব্ল্যাংক থাকবে)
@@ -27,22 +25,6 @@ app.use(passport.session());
 
 // টেস্ট জিমেইল লিস্ট (সুরক্ষার জন্য)
 const APPROVED_TEACHERS = ["teacher1@gmail.com", "headmaster.jaldhaka@gmail.com"];
-
-passport.use(new GoogleStrategy({
-    clientID: process.env.GOOGLE_CLIENT_ID || "DUMMY_ID",
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET || "DUMMY_SECRET",
-    callbackURL: process.env.CALLBACK_URL
-  },
-  (accessToken, refreshToken, profile, done) => {
-    const email = profile.emails.value;
-    if (APPROVED_TEACHERS.includes(email)) {
-        return done(null, profile);
-    } else {
-        return done(null, false);
-    }
-  }
-));
-
 passport.serializeUser((user, done) => done(null, user));
 passport.deserializeUser((obj, done) => done(null, obj));
 
