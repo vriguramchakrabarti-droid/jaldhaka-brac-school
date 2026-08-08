@@ -1,13 +1,14 @@
 {
   "name": "jaldhaka-brac-school",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Jaldhaka BRAC Secondary School Management System",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "pronab",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
