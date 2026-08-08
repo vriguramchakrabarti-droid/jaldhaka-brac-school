@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শিক্ষার্থী পোর্টাল</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f0f4f8; }
+        .form-box { max-width: 500px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid #0284c7; }
+        h2 { text-align: center; color: #0284c7; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 12px; color: #334155; }
+        input, select { padding: 10px; width: 100%; margin: 6px 0 12px 0; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 4px; }
+        button { background: #0284c7; color: white; padding: 12px; width: 100%; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        button:hover { background: #0369a1; }
+        .back-link { text-align: center; display: block; margin-top: 15px; color: #64748b; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>শিক্ষার্থী তথ্য ফরম (Student Portal)</h2>
+        <form action="/add-student" method="POST">
+            <label>শিক্ষার্থীর পূর্ণ নাম:</label>
+            <input type="text" name="name" required placeholder="নাম লিখুন">
+
+            <label>শিক্ষার্থীর জিমেইল (Gmail):</label>
+            <input type="email" name="gmail" required placeholder="example@gmail.com">
+
+            <label>লিঙ্গ (Gender):</label>
+            <select name="gender" required>
+                <option value="ছাত্র (Male)">ছাত্র (Male)</option>
+                <option value="ছাত্রী (Female)">ছাত্রী (Female)</option>
+                <option value="অন্যান্য (Other)">অন্যান্য (Other)</option>
+            </select>
+
+            <label>শারীরিক অবস্থা (Condition):</label>
+            <select name="condition" required>
+                <option value="স্বাভাবিক (Normal)">স্বাভাবিক (Normal)</option>
+                <option value="প্রতিবন্ধী (Specially Abled)">প্রতিবন্ধী / বিশেষ চাহিদাসম্পন্ন (Specially Abled)</option>
+            </select>
+
+            <label>শ্রেণী (Class):</label>
+            <input type="text" name="className" required placeholder="যেমন: ষষ্ঠ, সপ্তম">
+
+            <label>ক্লাস রোল (Roll No):</label>
+            <input type="number" name="roll" required placeholder="রোল নম্বর লিখুন">
+
+            <label>সেকশন (Section):</label>
+            <input type="text" name="section" required placeholder="যেমন: ক, খ বা A, B">
+
+            <label>অভিভাবকের মোবাইল নম্বর (Parent's Phone):</label>
+            <input type="text" name="parentPhone" required placeholder="মোবাইল নম্বর লিখুন">
+
+            <button type="submit">তথ্য জমা দিন (Submit)</button>
+        </form>
+        <a href="/" class="back-link">হোমপেজে ফিরে যান</a>
+    </div>
+</body>
+</html>

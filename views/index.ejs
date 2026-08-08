@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaldhaka BRAC Secondary School</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f6f9; color: #333; }
+        .header { background: #1e3a8a; color: white; padding: 30px; text-align: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header h1 { margin: 0; font-size: 28px; }
+        .header p { margin: 10px 0 20px 0; }
+        .btn-group { margin-top: 15px; }
+        .btn { color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; margin: 5px; }
+        .btn-teacher { background: #db4437; }
+        .btn-student { background: #0284c7; }
+        .container { max-width: 1100px; margin: 30px auto; display: flex; gap: 20px; flex-wrap: wrap; }
+        .section-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); flex: 1; min-width: 340px; border-top: 4px solid #2563eb; }
+        .card { background: #f8fafc; padding: 15px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid #10b981; }
+        
+        /* লাল এরর দূর করার জন্য স্টাইলটি আলাদা করা হলো */
+        .special-student { border-left: 4px solid #ef4444; background: #fef2f2; }
+        .txt-normal { font-weight: bold; color: green; }
+        .txt-special { font-weight: bold; color: red; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>JALDHAKA BRAC SECONDARY SCHOOL</h1>
+        <p>সমন্বিত শিক্ষা প্ল্যাটফর্ম (Inclusive Education System)</p>
+        <div class="btn-group">
+            <a href="/dashboard" class="btn btn-teacher">... শিক্ষক লগইন (Teacher Login)</a>
+            <a href="/student-portal" class="btn btn-student">... শিক্ষার্থী লগইন (Student Portal)</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- শিক্ষক তালিকা -->
+        <div class="section-box" style="border-top-color: #db4437;">
+            <h2>স্কুলের শিক্ষক তালিকা</h2>
+            <% if (teachers.length === 0) { %>
+                <p style="color: #94a3b8; font-style: italic;">বর্তমানে কোনো শিক্ষকের তথ্য যোগ করা হয়নি।</p>
+            <% } else { %>
+                <% teachers.forEach(teacher => { %>
+                    <div class="card" style="border-left-color: #db4437;">
+                        <h3><%= teacher.name %></h3>
+                        <p><strong>পদবী:</strong> <%= teacher.rank %></p>
+                        <p><strong>বিষয়:</strong> <%= teacher.subject %></p>
+                        <p><strong>বয়স:</strong> <%= teacher.age %> বছর</p>
+                        <p><strong>যোগাযোগ:</strong> <%= teacher.contact %></p>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+
+        <!-- শিক্ষার্থী তালিকা -->
+        <div class="section-box" style="border-top-color: #0284c7;">
+            <h2>ভর্তি হওয়া শিক্ষার্থীদের তালিকা</h2>
+            <% if (students.length === 0) { %>
+                <p style="color: #94a3b8; font-style: italic;">বর্তমানে কোনো শিক্ষার্থীর তথ্য যোগ করা হয়নি।</p>
+            <% } else { %>
+                <% students.forEach(student => { %>
+                    <% 
+                        // ডাইনামিক ক্লাস নির্ধারণের জন্য লজিক নিচে আনা হলো
+                        let rowClass = "card";
+                        let textClass = "txt-normal";
+                        if (student.condition === "প্রতিবন্ধী (Specially Abled)") {
+                            rowClass = "card special-student";
+                            textClass = "txt-special";
+                        }
+                    %>
+                    <div class="<%= rowClass %>" style="border-left-color: #0284c7;">
+                        <h3><%= student.name %> (<%= student.gender %>)</h3>
+                        <p><strong>শ্রেণী:</strong> <%= student.className %> | <strong>রোল:</strong> <%= student.roll %> | <strong>সেকশন:</strong> <%= student.section %></p>
+                        <p><strong>অবস্থা:</strong> <span class="<%= textClass %>"><%= student.condition %></span></p>
+                        <p><strong>জিমেইল:</strong> <%= student.gmail %></p>
+                        <p><strong>অভিভাবকের ফোন:</strong> <%= student.parentPhone %></p>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
